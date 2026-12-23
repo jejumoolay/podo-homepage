@@ -405,6 +405,11 @@
   .prod-pick-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
   .prod-pick-ctrl select{flex:1 1 120px;min-width:0;padding:9px 30px 9px 10px;border:1px solid var(--line);border-radius:10px;background-color:#fff;font-size:.88rem;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23264a34' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
   .prod-pick-ctrl select:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(125,35,52,.13)}
+  .unit-pick{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-width:0}
+  .unit-pick>span{flex:none;font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .unit-pick select{flex:1 1 auto}
+  .unit-fixed{display:inline-flex;align-items:center;gap:5px;flex:1 1 auto;font-size:.8rem;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 11px;white-space:nowrap}
+  .unit-fixed b{color:var(--green-900);font-weight:600;font-size:.88rem}
   .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex:none}
   .stepper button{width:36px;height:36px;border:0;background:#fff;color:var(--green-900);font-size:1.15rem;line-height:1}
   .stepper button:hover{background:var(--cream)}
@@ -741,11 +746,11 @@
         </div>
         <div class="p-head" aria-hidden="true"><span>품목</span><span>규격 · 수확</span><span>가격</span><span>상태</span></div>
         <div id="priceRows">
-          <div class="p-row"><div class="p-name">보현산 머루포도</div><div class="p-note">2kg · 4kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
+          <div class="p-row"><div class="p-name">보현산 머루포도</div><div class="p-note">3kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
           <div class="p-row"><div class="p-name">보현산 샤인머스캣</div><div class="p-note">2kg · 4kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
-          <div class="p-row"><div class="p-name">도담 자두</div><div class="p-note">2kg · 4kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
-          <div class="p-row"><div class="p-name">켈시 청자두</div><div class="p-note">2kg · 4kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
-          <div class="p-row"><div class="p-name">대극천 복숭아</div><div class="p-note">2kg · 4kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
+          <div class="p-row"><div class="p-name">도담 자두</div><div class="p-note">2kg · 3kg · 5kg · 10kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
+          <div class="p-row"><div class="p-name">켈시 청자두</div><div class="p-note">2kg · 3kg · 5kg · 10kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
+          <div class="p-row"><div class="p-name">대극천 복숭아</div><div class="p-note">4kg · 4.5kg</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
           <div class="p-row"><div class="p-name">기타 · 선물세트</div><div class="p-note">선물 포장 상담</div><div class="p-price">시즌 가격</div><div class="p-badge-cell"><span class="badge badge-reserve">예약중</span></div></div>
         </div>
         <div class="bank-line">
@@ -890,11 +895,11 @@
   var PHONE = '050371550055';
 
   var FALLBACK_PRODUCTS = [
-    { id: 1, name: '보현산 머루포도', unit: '2kg · 4kg', harvest_note: '보현산 자락 · 제철 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 1 },
+    { id: 1, name: '보현산 머루포도', unit: '3kg', harvest_note: '보현산 자락 · 제철 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 1 },
     { id: 2, name: '보현산 샤인머스캣', unit: '2kg · 4kg', harvest_note: '10월 초~중순 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 2 },
-    { id: 3, name: '도담 자두', unit: '2kg · 4kg', harvest_note: '8월 초~중순 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 3 },
-    { id: 4, name: '켈시 청자두', unit: '2kg · 4kg', harvest_note: '8월 중순~9월 초순 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 4 },
-    { id: 5, name: '대극천 복숭아', unit: '2kg · 4kg', harvest_note: '여름철 제철 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 5 },
+    { id: 3, name: '도담 자두', unit: '2kg · 3kg · 5kg · 10kg', harvest_note: '8월 초~중순 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 3 },
+    { id: 4, name: '켈시 청자두', unit: '2kg · 3kg · 5kg · 10kg', harvest_note: '8월 중순~9월 초순 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 4 },
+    { id: 5, name: '대극천 복숭아', unit: '4kg · 4.5kg', harvest_note: '여름철 제철 수확', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 5 },
     { id: 6, name: '기타 · 선물세트', unit: '선물 포장 상담', harvest_note: '계절 작물 · 선물세트', price_label: '시즌 가격', price_krw: null, status: '예약중', sort_order: 6 }
   ];
   var FALLBACK_SETTINGS = {
@@ -930,6 +935,7 @@
     var parts = String(p.unit || '').split('·').map(function (s) { return s.trim(); }).filter(Boolean);
     return parts.length ? parts : [''];
   }
+  function isWeightUnit(u) { return /\d\s*kg/i.test(String(u || '')); }
 
   /* ---------- header ---------- */
   var header = document.getElementById('header');
@@ -1059,13 +1065,17 @@
       var sel = selected[p.name];
       var sold = p.status === '품절';
       var opts = unitOptions(p);
-      var unitSel = '';
-      if (opts.length > 1 || (opts[0] && opts[0] !== '')) {
-        unitSel = '<select aria-label="' + esc(p.name) + ' 규격"' + (sel ? '' : ' hidden') + ' data-unit-for="' + esc(p.name) + '">' +
-          opts.map(function (o) { return '<option value="' + esc(o) + '"' + (sel && sel.unit === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') +
-          '</select>';
+      var curUnit = (sel && sel.unit) || opts[0];
+      var unitCtrl = '';
+      if (opts.length > 1) {
+        unitCtrl = '<label class="unit-pick"><span>' + (isWeightUnit(opts[0]) ? '중량(kg)' : '규격') + '</span>' +
+          '<select aria-label="' + esc(p.name) + ' ' + (isWeightUnit(opts[0]) ? '중량(kg) 선택' : '규격 선택') + '" data-unit-for="' + esc(p.name) + '">' +
+          opts.map(function (o) { return '<option value="' + esc(o) + '"' + (curUnit === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') +
+          '</select></label>';
+      } else if (opts[0]) {
+        unitCtrl = '<span class="unit-fixed">' + (isWeightUnit(opts[0]) ? '중량 <b>' + esc(opts[0]) + '</b>' : '<b>' + esc(opts[0]) + '</b>') + '</span>';
       }
-      var ctrl = '<div class="prod-pick-ctrl"' + (sel ? '' : ' hidden') + '>' + unitSel +
+      var ctrl = '<div class="prod-pick-ctrl"' + (sel ? '' : ' hidden') + '>' + unitCtrl +
         '<span class="stepper" aria-label="' + esc(p.name) + ' 수량">' +
         '<button type="button" data-step="-1" data-name="' + esc(p.name) + '" aria-label="수량 줄이기">−</button>' +
         '<output>' + (sel ? sel.qty : 1) + '</output>' +
@@ -1154,6 +1164,7 @@
     products.forEach(function (p) {
       var s = selected[p.name];
       if (!s) return;
+      // 고객이 고른 중량(예: 4.5kg)을 수량 문자열에 담아 보냅니다. create_order는 이 qty 문자열을 그대로 저장·반환하므로 관리자 화면과 주문 조회에 선택한 중량이 그대로 보입니다.
       var qty = (s.unit ? s.unit + ' × ' : '') + s.qty + '개';
       list.push({ name: p.name, qty: qty });
     });
