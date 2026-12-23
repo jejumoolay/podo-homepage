@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>농장소식 · 시월의 농부</title>
+<meta name="description" content="경북 영천 보현산 자락 시월의 농부의 포도밭 계절 소식, 수확과 출하 일정을 전해 드립니다.">
+<link rel="canonical" href="https://podo.ne.kr/news.html">
+<meta name="theme-color" content="#142a1c">
+<meta property="og:title" content="농장소식 · 시월의 농부">
+<meta property="og:description" content="포도밭의 계절과 수확 소식, 출하 일정을 전해 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="시월의 농부">
+<meta property="og:url" content="https://podo.ne.kr/news.html">
+<link rel="icon" href="images/Favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-950:#0f2117;--green-900:#142a1c;--green-800:#1c3827;--green-700:#264a34;--green-600:#355f44;
+    --leaf:#7d9b63;--burgundy:#7d2334;--wine:#9b2c3e;--gold:#c9a05a;--cream:#fbf5e9;--cream-2:#f3ead9;--paper:#fffdf7;
+    --ink:#25231d;--muted:#6e6657;--line:rgba(37,35,29,.13);
+    --serif:"Gowun Batang","Nanum Myeongjo",serif;--sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+    --shadow:0 24px 60px -34px rgba(20,42,28,.38);--radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.75;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  .wrap{width:min(920px,100% - 40px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--burgundy);font-weight:500}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(251,245,233,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;width:min(1140px,100% - 40px)}
+  .nav .brand img{height:28px;width:auto}
+  .nav ul{display:flex;align-items:center;gap:26px;list-style:none}
+  .nav ul a{font-size:.92rem;color:var(--green-900);font-weight:500;position:relative;padding:4px 0;white-space:nowrap}
+  .nav ul a.on{color:var(--burgundy)}
+  .nav ul a.on::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--burgundy);border-radius:2px}
+  .nav .nav-cta{background:var(--burgundy);color:#fff;padding:8px 18px;border-radius:999px}
+  .nav .nav-cta:hover{background:var(--wine)}
+  @media (max-width:640px){ .nav ul{gap:14px} .nav ul li.hide-m{display:none} .nav .brand img{height:24px} }
+
+  .page{padding:54px 0 90px}
+  h1.title{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);color:var(--green-900);line-height:1.35;margin:10px 0 10px}
+  .lead{color:var(--muted);font-size:.98rem;margin-bottom:34px}
+
+  /* list */
+  .nl{display:grid;gap:20px}
+  .ncard{display:grid;grid-template-columns:230px 1fr;background:var(--paper);border:1px solid rgba(37,35,29,.07);border-radius:22px;overflow:hidden;box-shadow:0 22px 50px -40px rgba(20,42,28,.5);transition:transform .25s,box-shadow .25s}
+  .ncard:hover{transform:translateY(-3px);box-shadow:0 26px 46px -30px rgba(20,42,28,.4)}
+  .ncard .thumb{min-height:170px;background:linear-gradient(135deg,var(--green-800),var(--green-600));overflow:hidden;display:grid;place-items:center;color:#e6d6b4;font-family:var(--serif);font-size:1rem;letter-spacing:.12em}
+  .ncard .thumb img{width:100%;height:100%;object-fit:cover}
+  .ncard .txt{padding:22px 24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ncard .date{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+  .ncard h2{font-family:var(--serif);font-size:1.28rem;color:var(--green-900);line-height:1.45;word-break:break-word}
+  .ncard .ex{font-size:.9rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.7}
+  .ncard .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding-top:8px}
+  .ncard .foot .go{color:var(--burgundy);font-weight:500}
+  .empty{padding:36px 22px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:18px;font-size:.95rem}
+  @media (max-width:640px){
+    .ncard{grid-template-columns:1fr}
+    .ncard .thumb{min-height:0;aspect-ratio:16/9}
+    .ncard .txt{padding:16px 18px 18px}
+    .ncard h2{font-size:1.12rem}
+  }
+
+  /* detail */
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:500;color:var(--burgundy);border-bottom:1px solid rgba(125,35,52,.3);padding-bottom:2px;margin-bottom:22px}
+  .back:hover{color:var(--wine)}
+  .post-date{font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+  .post-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.25rem);color:var(--green-900);line-height:1.4;margin:6px 0 22px;word-break:break-word}
+  .photos{display:grid;gap:14px;margin-bottom:22px}
+  .photos img{width:100%;border-radius:18px;box-shadow:var(--shadow);border:1px solid rgba(37,35,29,.06)}
+  .post-body{font-size:1.02rem;color:var(--ink);line-height:1.95;white-space:pre-wrap;word-break:break-word;background:var(--paper);border:1px solid rgba(37,35,29,.07);border-radius:22px;padding:26px 28px;box-shadow:0 22px 50px -44px rgba(20,42,28,.5)}
+  .updated{font-size:.78rem;color:var(--muted);margin-top:10px;text-align:right}
+
+  /* comments */
+  .cm{margin-top:46px}
+  .cm-title{font-family:var(--serif);font-size:1.35rem;color:var(--green-900);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .cm-title span{font-size:.92rem;color:var(--burgundy);font-family:var(--sans);font-weight:500}
+  .cm-list{display:grid;gap:10px;margin-bottom:22px}
+  .cm-item{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+  .cm-meta{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted)}
+  .cm-meta strong{color:var(--green-900);font-weight:500;font-size:.92rem}
+  .cm-meta .del{margin-left:auto;border:0;background:none;color:var(--muted);font-size:.8rem;border-bottom:1px solid var(--line);padding:0 0 1px}
+  .cm-meta .del:hover{color:var(--burgundy);border-color:var(--burgundy)}
+  .cm-body{font-size:.95rem;color:var(--ink);margin-top:6px;white-space:pre-wrap;word-break:break-word;line-height:1.75}
+  .del-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .del-box input{flex:1 1 140px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.88rem;background:#fff}
+  .del-box .err{flex-basis:100%;color:var(--wine);font-size:.82rem}
+  .cm-empty{color:var(--muted);font-size:.9rem;padding:14px 4px}
+  .cm-form{background:var(--paper);border:1px solid rgba(37,35,29,.07);border-radius:22px;padding:24px 26px 22px;box-shadow:var(--shadow)}
+  .cm-form h3{font-family:var(--serif);font-size:1.12rem;color:var(--green-900);margin-bottom:12px}
+  .field{display:block;margin-bottom:12px}
+  .field>span{display:block;font-size:.83rem;font-weight:500;color:var(--green-800);margin-bottom:5px}
+  .field>span b{color:var(--burgundy);font-weight:500}
+  .field input,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.95rem}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(125,35,52,.13)}
+  .field textarea{resize:vertical;min-height:84px;line-height:1.65}
+  .field input::placeholder,.field textarea::placeholder{color:#a59d8d}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:.95rem;font-weight:500;border:0;transition:transform .2s,background .2s}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn-wine{background:var(--burgundy);color:#fff;box-shadow:0 14px 28px -14px rgba(125,35,52,.65)}
+  .btn-wine:hover{background:var(--wine)}
+  .form-err{margin-top:12px;border:1px solid rgba(155,44,62,.35);background:#fdf0f1;color:#8c2334;border-radius:12px;padding:10px 13px;font-size:.86rem;line-height:1.6}
+  .form-err[hidden]{display:none}
+  .form-ok{margin-top:12px;border:1px solid rgba(53,95,68,.35);background:#f2f8ef;color:var(--green-700);border-radius:12px;padding:10px 13px;font-size:.86rem}
+  .form-ok[hidden]{display:none}
+  @media (max-width:640px){ .row2{grid-template-columns:1fr;gap:0} .post-body{padding:20px 18px;font-size:.98rem} .cm-form{padding:20px 18px} }
+
+  footer{margin-top:70px;background:var(--green-900);color:rgba(238,243,231,.8);padding:36px 0 34px}
+  .f-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:min(920px,100% - 40px);margin-inline:auto}
+  .f-row img{height:28px;width:auto}
+  .f-info{font-size:.84rem;line-height:1.9;text-align:right}
+  .f-info a{color:#fbf5e9;border-bottom:1px solid rgba(251,245,233,.25)}
+  .f-copy{width:100%;font-size:.76rem;color:rgba(238,243,231,.5);border-top:1px solid rgba(238,243,231,.12);padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  @media (max-width:640px){ .f-info{text-align:left} .f-row{align-items:flex-start} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="index.html" aria-label="시월의 농부 홈"><img src="images/logo-green.png" alt="시월의 농부"></a>
+    <ul>
+      <li class="hide-m"><a href="index.html#story">농장 이야기</a></li>
+      <li class="hide-m"><a href="index.html#fruits">과일</a></li>
+      <li><a href="news.html" class="on">농장소식</a></li>
+      <li><a class="nav-cta" href="index.html#order">예약 · 주문</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap page">
+  <section id="listView">
+    <span class="eyebrow">Farm News</span>
+    <h1 class="title">농장소식</h1>
+    <p class="lead">포도밭의 계절과 수확 소식, 출하 일정을 전해 드립니다.</p>
+    <div id="newsList" class="nl"><div class="empty">농장소식을 불러오는 중입니다…</div></div>
+  </section>
+
+  <article id="postView" hidden>
+    <a class="back" href="news.html">← 농장소식 목록</a>
+    <div id="postHead"></div>
+    <div id="postPhotos" class="photos"></div>
+    <div id="postBody" class="post-body"></div>
+    <p class="updated" id="postUpdated"></p>
+
+    <section class="cm" id="commentSection" aria-label="댓글">
+      <h2 class="cm-title">댓글 <span id="cmCount">0</span></h2>
+      <div id="commentList" class="cm-list"></div>
+
+      <form id="cmForm" class="cm-form" novalidate>
+        <h3>댓글 남기기</h3>
+        <div class="row2">
+          <label class="field" for="cm-author"><span>이름 <b>*</b></span><input id="cm-author" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="name"></label>
+          <label class="field" for="cm-pw"><span>비밀번호 (4자리 이상) <b>*</b></span><input id="cm-pw" type="password" maxlength="30" placeholder="삭제할 때 필요합니다" autocomplete="new-password"></label>
+        </div>
+        <label class="field" for="cm-body"><span>댓글 <b>*</b></span><textarea id="cm-body" rows="3" maxlength="1000" placeholder="따뜻한 한마디 남겨 주세요."></textarea></label>
+        <label class="field" for="cm-spam"><span>스팸 방지 질문: 시월의 농부가 있는 시·군은? <b>*</b></span><input id="cm-spam" placeholder="예: 영천" autocomplete="off"></label>
+        <button class="btn btn-wine" type="submit" id="cmSubmit">댓글 등록</button>
+        <p class="form-err" id="cmErr" role="alert" hidden></p>
+        <p class="form-ok" id="cmOk" hidden></p>
+      </form>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="f-row">
+    <img src="images/logo.png" alt="시월의 농부">
+    <div class="f-info">
+      시월의 농부 · 경상북도 영천시 화남면 사천1길 96 (우 38811)<br>
+      <a href="tel:050371550055">0503-7155-0055</a> · <a href="mailto:4000.podo@gmail.com">4000.podo@gmail.com</a> · <a href="index.html#order">주문하기</a>
+    </div>
+    <div class="f-copy"><span>&copy; 시월의 농부. All rights reserved.</span><span>보현산 자락에서 정성껏 키운 과일</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var SB_URL = 'https://nqmzjadlypbkbvjeoywb.supabase.co';
+  var SB_KEY = 'sb_publishable_yhX9haGE7ByLqw9c2uyg4g_W3s9twjT';
+  var currentPost = null;
+  var comments = [];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function val(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+  function fmtDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; var p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); }
+  function fmtDateTime(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; var p = function (n) { return ('0' + n).slice(-2); }; return fmtDate(iso) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+
+  function sbHeaders(extra) { var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }; if (extra) for (var k in extra) h[k] = extra[k]; return h; }
+  function sbGet(path) {
+    return fetch(SB_URL + '/rest/v1/' + path, { headers: sbHeaders() }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+  function sbRpc(fn, args) {
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: sbHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(args) })
+      .then(function (res) {
+        return res.text().then(function (t) {
+          var d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { }
+          if (!res.ok) { throw new Error((d && (d.message || d.error)) || ('요청을 처리하지 못했습니다 (' + res.status + ')')); }
+          return d;
+        });
+      });
+  }
+
+  function thumbOf(p) {
+    if (p.image_urls && p.image_urls.length) return '<img src="' + esc(p.image_urls[0]) + '" alt="' + esc(p.title) + '" loading="lazy">';
+    return '<span>시월의 농부</span>';
+  }
+  function excerpt(body) { return String(body || '').replace(/\s+/g, ' ').slice(0, 90); }
+
+  function renderList(posts) {
+    var box = $('newsList');
+    if (!posts || !posts.length) {
+      box.innerHTML = '<div class="empty">아직 올라온 농장소식이 없습니다. 포도밭의 첫 소식을 준비하고 있어요.</div>';
+      return;
+    }
+    box.innerHTML = posts.map(function (p) {
+      return '<a class="ncard" href="#post/' + encodeURIComponent(p.id) + '">' +
+        '<div class="thumb">' + thumbOf(p) + '</div>' +
+        '<div class="txt"><span class="date">' + esc(fmtDate(p.created_at)) + '</span>' +
+        '<h2>' + esc(p.title) + '</h2>' +
+        '<p class="ex">' + esc(excerpt(p.body)) + '</p>' +
+        '<div class="foot"><span>댓글 ' + (p.comment_count || 0) + '</span><span class="go">자세히 보기 →</span></div></div></a>';
+    }).join('');
+  }
+
+  function loadList() {
+    return sbGet('farm_news?select=id,title,body,image_urls,comment_count,created_at&order=created_at.desc')
+      .then(renderList)
+      .catch(function () { $('newsList').innerHTML = '<div class="empty">농장소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>'; });
+  }
+
+  function renderComments() {
+    var box = $('commentList');
+    var cnt = $('cmCount');
+    if (cnt) cnt.textContent = String(comments.length);
+    if (!comments.length) {
+      box.innerHTML = '<p class="cm-empty">아직 댓글이 없습니다. 첫 댓글을 남겨 주세요.</p>';
+      return;
+    }
+    box.innerHTML = comments.map(function (c) {
+      return '<div class="cm-item" data-cid="' + c.id + '">' +
+        '<div class="cm-meta"><strong>' + esc(c.author) + '</strong><span>' + esc(fmtDateTime(c.created_at)) + '</span>' +
+        '<button type="button" class="del" data-del-toggle="' + c.id + '">삭제</button></div>' +
+        '<p class="cm-body">' + esc(c.body) + '</p>' +
+        '<div class="del-box" data-del-box="' + c.id + '" hidden>' +
+        '<input type="password" data-del-pw="' + c.id + '" placeholder="비밀번호 (작성자 또는 관리자)" autocomplete="off">' +
+        '<button type="button" class="btn btn-wine" style="padding:8px 16px;font-size:.84rem" data-del-ok="' + c.id + '">확인</button>' +
+        '<button type="button" class="btn btn-wine" style="padding:8px 16px;font-size:.84rem;background:#8b8474;box-shadow:none" data-del-cancel="' + c.id + '">취소</button>' +
+        '<span class="err" data-del-err="' + c.id + '"></span></div></div>';
+    }).join('');
+  }
+
+  function loadComments(newsId) {
+    return sbGet('farm_news_comments?news_id=eq.' + encodeURIComponent(newsId) + '&select=id,author,body,created_at&order=created_at.asc')
+      .then(function (rows) { comments = rows || []; renderComments(); })
+      .catch(function () { comments = []; renderComments(); });
+  }
+
+  function showList() {
+    currentPost = null;
+    $('listView').hidden = false;
+    $('postView').hidden = true;
+    document.title = '농장소식 · 시월의 농부';
+    loadList();
+  }
+
+  function showPost(id) {
+    $('listView').hidden = true;
+    $('postView').hidden = false;
+    $('postHead').innerHTML = '<p class="post-date">불러오는 중입니다…</p>';
+    $('postPhotos').innerHTML = '';
+    $('postBody').textContent = '';
+    $('postUpdated').textContent = '';
+    $('commentList').innerHTML = '';
+    $('cmCount').textContent = '0';
+    $('cmErr').hidden = true; $('cmOk').hidden = true;
+
+    sbGet('farm_news?id=eq.' + encodeURIComponent(id) + '&select=id,title,body,image_urls,comment_count,created_at,updated_at&limit=1')
+      .then(function (rows) {
+        if (!rows || !rows.length) {
+          $('postHead').innerHTML = '<h1 class="post-title">글을 찾을 수 없습니다</h1>';
+          $('postBody').textContent = '삭제되었거나 주소가 올바르지 않습니다.';
+          $('commentSection').hidden = true;
+          return;
+        }
+        currentPost = rows[0];
+        $('commentSection').hidden = false;
+        document.title = rows[0].title + ' · 시월의 농부 농장소식';
+        $('postHead').innerHTML = '<p class="post-date">' + esc(fmtDate(rows[0].created_at)) + '</p><h1 class="post-title">' + esc(rows[0].title) + '</h1>';
+        $('postPhotos').innerHTML = (rows[0].image_urls || []).map(function (u) {
+          return '<img src="' + esc(u) + '" alt="' + esc(rows[0].title) + ' 사진" loading="lazy">';
+        }).join('');
+        $('postBody').textContent = rows[0].body;
+        if (rows[0].updated_at && fmtDate(rows[0].updated_at) !== fmtDate(rows[0].created_at)) {
+          $('postUpdated').textContent = fmtDate(rows[0].updated_at) + ' 수정';
+        }
+        return loadComments(rows[0].id);
+      })
+      .catch(function () {
+        $('postHead').innerHTML = '<h1 class="post-title">글을 불러오지 못했습니다</h1>';
+        $('postBody').textContent = '잠시 후 다시 시도해 주세요.';
+      });
+  }
+
+  function route() {
+    var m = /^#post\/(\d+)$/.exec(location.hash || '');
+    if (m) showPost(m[1]); else showList();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* comment form */
+  $('cmForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('cmErr'), ok = $('cmOk');
+    err.hidden = true; ok.hidden = true;
+    if (!currentPost) return;
+    var author = val('cm-author'), pw = val('cm-pw'), body = val('cm-body'), spam = val('cm-spam');
+    function fail(m, id) { err.textContent = m; err.hidden = false; if ($(id)) $(id).focus(); }
+    if (!author) return fail('이름을 입력해 주세요.', 'cm-author');
+    if (pw.length < 4) return fail('비밀번호는 4자리 이상 입력해 주세요.', 'cm-pw');
+    if (!body) return fail('댓글 내용을 입력해 주세요.', 'cm-body');
+    if (!spam) return fail('스팸 방지 질문의 답을 입력해 주세요. (힌트: 시월의 농부가 있는 시·군)', 'cm-spam');
+    var btn = $('cmSubmit'); btn.disabled = true; btn.textContent = '등록 중…';
+    sbRpc('create_news_comment', { p_news_id: currentPost.id, p_author: author, p_body: body, p_password: pw, p_spam: spam })
+      .then(function () {
+        $('cm-body').value = ''; $('cm-pw').value = ''; $('cm-spam').value = '';
+        ok.textContent = '댓글이 등록되었습니다.';
+        ok.hidden = false;
+        return loadComments(currentPost.id);
+      })
+      .catch(function (e2) { fail(e2.message || '댓글을 등록하지 못했습니다.', null); })
+      .then(function () { btn.disabled = false; btn.textContent = '댓글 등록'; });
+  });
+
+  /* comment delete (event delegation) */
+  $('commentList').addEventListener('click', function (e) {
+    var t = e.target;
+    var tg = t.closest('[data-del-toggle]');
+    if (tg) {
+      var box = document.querySelector('[data-del-box="' + tg.getAttribute('data-del-toggle') + '"]');
+      if (box) { box.hidden = !box.hidden; if (!box.hidden) { var inp = box.querySelector('input'); if (inp) inp.focus(); } }
+      return;
+    }
+    var cc = t.closest('[data-del-cancel]');
+    if (cc) {
+      var b2 = document.querySelector('[data-del-box="' + cc.getAttribute('data-del-cancel') + '"]');
+      if (b2) b2.hidden = true;
+      return;
+    }
+    var okb = t.closest('[data-del-ok]');
+    if (okb) {
+      var id = okb.getAttribute('data-del-ok');
+      var pwEl = document.querySelector('[data-del-pw="' + id + '"]');
+      var errEl = document.querySelector('[data-del-err="' + id + '"]');
+      var pw = pwEl ? pwEl.value : '';
+      errEl.textContent = '';
+      if (!pw) { errEl.textContent = '비밀번호를 입력해 주세요.'; return; }
+      okb.disabled = true;
+      sbRpc('delete_news_comment', { p_id: Number(id), p_password: pw })
+        .then(function () { return loadComments(currentPost.id); })
+        .catch(function (e2) { errEl.textContent = e2.message || '삭제하지 못했습니다.'; okb.disabled = false; });
+    }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
