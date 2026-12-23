@@ -405,9 +405,12 @@
   .prod-pick-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
   .prod-pick-ctrl select{flex:1 1 120px;min-width:0;padding:9px 30px 9px 10px;border:1px solid var(--line);border-radius:10px;background-color:#fff;font-size:.88rem;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23264a34' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
   .prod-pick-ctrl select:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(125,35,52,.13)}
-  .unit-pick{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-width:0}
+  .unit-pick{display:flex;align-items:center;gap:6px;flex:1 1 150px;min-width:0;flex-wrap:wrap}
   .unit-pick>span{flex:none;font-size:.8rem;color:var(--muted);white-space:nowrap}
-  .unit-pick select{flex:1 1 auto}
+  .unit-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .unit-chip{border:1px solid var(--line);background:var(--cream);color:var(--green-800);border-radius:10px;padding:7px 11px;font-size:.84rem;font-weight:500;line-height:1.2;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+  .unit-chip:hover{border-color:var(--green-800);background:var(--paper)}
+  .unit-chip.on{background:var(--green-800);border-color:var(--green-800);color:#fff}
   .unit-fixed{display:inline-flex;align-items:center;gap:5px;flex:1 1 auto;font-size:.8rem;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 11px;white-space:nowrap}
   .unit-fixed b{color:var(--green-900);font-weight:600;font-size:.88rem}
   .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex:none}
@@ -1068,10 +1071,10 @@
       var curUnit = (sel && sel.unit) || opts[0];
       var unitCtrl = '';
       if (opts.length > 1) {
-        unitCtrl = '<label class="unit-pick"><span>' + (isWeightUnit(opts[0]) ? '중량(kg)' : '규격') + '</span>' +
-          '<select aria-label="' + esc(p.name) + ' ' + (isWeightUnit(opts[0]) ? '중량(kg) 선택' : '규격 선택') + '" data-unit-for="' + esc(p.name) + '">' +
-          opts.map(function (o) { return '<option value="' + esc(o) + '"' + (curUnit === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') +
-          '</select></label>';
+        unitCtrl = '<div class="unit-pick"><span>' + (isWeightUnit(opts[0]) ? '중량(kg)' : '규격') + '</span>' +
+          '<div class="unit-chips" role="group" aria-label="' + esc(p.name) + ' ' + (isWeightUnit(opts[0]) ? '중량(kg) 선택' : '규격 선택') + '">' +
+          opts.map(function (o) { return '<button type="button" class="unit-chip' + (curUnit === o ? ' on' : '') + '" data-unit-for="' + esc(p.name) + '" data-unit-val="' + esc(o) + '" aria-pressed="' + (curUnit === o ? 'true' : 'false') + '">' + esc(o) + '</button>'; }).join('') +
+          '</div></div>';
       } else if (opts[0]) {
         unitCtrl = '<span class="unit-fixed">' + (isWeightUnit(opts[0]) ? '중량 <b>' + esc(opts[0]) + '</b>' : '<b>' + esc(opts[0]) + '</b>') + '</span>';
       }
@@ -1104,6 +1107,14 @@
     s.qty = Math.min(20, Math.max(1, s.qty + delta));
     renderPicks();
   }
+  function setUnit(name, unit) {
+    var s = selected[name];
+    if (!s) return;
+    var p = products.filter(function (x) { return x.name === name; })[0];
+    if (!p || unitOptions(p).indexOf(unit) === -1) return;
+    s.unit = unit;
+    renderPicks();
+  }
   function selectProduct(name) {
     var p = products.filter(function (x) { return x.name === name; })[0];
     if (!p) return;
@@ -1113,16 +1124,12 @@
 
   if ($('prodPicks')) {
     $('prodPicks').addEventListener('click', function (e) {
+      var uc = e.target.closest('[data-unit-val]');
+      if (uc) { setUnit(uc.getAttribute('data-unit-for'), uc.getAttribute('data-unit-val')); return; }
       var t = e.target.closest('[data-toggle]');
       if (t) { togglePick(t.getAttribute('data-toggle')); return; }
       var st = e.target.closest('[data-step]');
       if (st) { setQty(st.getAttribute('data-name'), parseInt(st.getAttribute('data-step'), 10)); }
-    });
-    $('prodPicks').addEventListener('change', function (e) {
-      var s = e.target.closest('[data-unit-for]');
-      if (s && selected[s.getAttribute('data-unit-for')]) {
-        selected[s.getAttribute('data-unit-for')].unit = s.value;
-      }
     });
   }
 
