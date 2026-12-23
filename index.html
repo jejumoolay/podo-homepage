@@ -428,6 +428,9 @@
   .confirm-sum{font-size:.88rem;color:var(--ink);line-height:1.65}
   .confirm-price{font-size:.86rem;color:var(--burgundy);font-weight:500;margin-top:4px}
   .confirm-bank{margin-top:12px;background:#fff;border:1px solid rgba(125,35,52,.25);border-radius:14px;padding:13px 14px}
+  .cf-item{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:.88rem;padding:2px 0;line-height:1.55}
+  .cf-item b{color:var(--green-900);font-weight:500}
+  .cf-item span{color:var(--muted)}
   .cb-label{font-size:.72rem;letter-spacing:.12em;color:var(--muted)}
   .cb-account{font-size:.98rem;color:var(--green-900);margin-top:2px;line-height:1.6;word-break:break-word}
   .cb-account strong{font-family:var(--serif);font-size:1.08rem}
@@ -1151,7 +1154,7 @@
   function showConfirm(res) {
     if (!confirmBox) return;
     var itemsHtml = (res.items || []).map(function (it) {
-      return '<div class="lk-row"><span class="k">' + esc(it.name) + '</span><span class="v">' + esc(it.qty) + ' · ' + esc(priceText(it)) + '</span></div>';
+      return '<div class="cf-item"><b>' + esc(it.name) + '</b><span>' + esc(it.qty) + ' · ' + esc(priceText(it)) + '</span></div>';
     }).join('');
     confirmBox.innerHTML =
       '<p class="confirm-kicker">주문이 접수되었습니다</p>' +
